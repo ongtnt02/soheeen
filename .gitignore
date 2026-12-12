@@ -2,3 +2,4 @@ preview-*.png
 .DS_Store
 PORTFOLIO.md
 screenshots-*/
+__pycache__/
