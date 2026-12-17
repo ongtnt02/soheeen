@@ -18,7 +18,8 @@
   window.__contactTrackLoaded = true;
 
   var mem = {};
-  var CTA_TEXT = /(상담|문의|예약|신청|참여|방문|연락|전화|카톡|카카오|이메일|메일|enquire|inquir|contact|reserve|booking|apply)/i;
+  var CTA_TEXT = /(상담|문의|예약|신청|연락|전화|카톡|카카오|이메일|메일|enquire|inquir|contact|reserve|booking|apply)/i;
+  var CTA_HREF = /(contact|reserve|enquire|inquir|문의|상담)/i;
 
   function send(name, params) {
     var p = params || {};
@@ -95,6 +96,15 @@
     return false;
   }
 
+  function isContactCta(el, href) {
+    if (el.hasAttribute('data-cta')) { return true; }
+    var isBtn = /\b(btn|cta|button|contact-card|call-card|call-n|enq-tel|header-cta)\b/i.test(classOf(el));
+    var t = textOf(el);
+    if (t && t.length <= 40 && CTA_TEXT.test(t) && (isBtn || !el.closest('header,footer,nav'))) { return true; }
+    if (isBtn && href && CTA_HREF.test(href)) { return true; }
+    return false;
+  }
+
   /* ---------- 클릭 ---------- */
   document.addEventListener('click', function (ev) {
     try {
@@ -141,7 +151,7 @@
         send('outbound_click', params);
         return;
       }
-      if (href && !/^javascript:/i.test(low) && isCta(target)) {
+      if (href && !/^javascript:/i.test(low) && isContactCta(target, href)) {
         params.contact_type = href.charAt(0) === '#' ? 'anchor' : 'page';
         params.link_url = href;
         send('contact_click', params);
