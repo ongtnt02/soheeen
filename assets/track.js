@@ -50,13 +50,17 @@
   }
 
   function sectionOf(el) {
+    var generic = /^(section|sec|wrap|container|inner|content|page|main|body)$/i;
     var n = el;
     while (n && n.nodeType === 1 && n !== document.body) {
       if (n.id) { return n.id; }
       if (n.hasAttribute && n.hasAttribute('data-section')) { return n.getAttribute('data-section'); }
       if (n.tagName === 'SECTION') {
-        var c = (n.className || '').toString().split(/\s+/)[0];
-        if (c) { return c; }
+        var c = (n.className || '').toString().trim().split(/\s+/)[0];
+        if (c && !generic.test(c)) { return c; }
+        var h = n.querySelector('h1,h2,h3');
+        var t = h ? (h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+        if (t) { return t.slice(0, 40); }
       }
       n = n.parentElement;
     }
