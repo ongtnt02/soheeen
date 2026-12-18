@@ -1634,3 +1634,18 @@ a.ci-value:hover { color: var(--accent); text-decoration: underline; text-underl
   .pf-stats { border-color: #ccc; background: #fff; }
   .site-card { background: #fff; border-color: #ccc; box-shadow: none; break-inside: avoid; }
 }
+
+/* ---------- 관련 사이트 (허브·상호 링크) ---------- */
+.footer-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #8492a7;
+}
+.footer-related-title { color: #6e7d94; margin-right: 2px; }
+.footer-related a { color: #b3bfd1; text-decoration: none; }
+.footer-related a:hover { color: #fff; }
