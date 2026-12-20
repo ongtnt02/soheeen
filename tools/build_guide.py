@@ -31,6 +31,9 @@ NAV = [
     ("guide.html", "분양 가이드"),
     ("contact.html", "문의"),
 ]
+SNS_URL = "https://www.youtube.com/channel/UCkEwBY-3dtw3E7C38bHLBBg"
+SNS_LINK = ('<a href="%s" target="_blank" rel="noopener" '
+            'aria-label="유튜브 SNS · 소희엔 채널 (새 창)">SNS<span class="nav-ext" aria-hidden="true">↗</span></a>' % SNS_URL)
 
 HEADER = """<header class="site-header">
   <div class="wrap header-inner">
@@ -90,6 +93,18 @@ FOOTER = """<footer class="site-footer">
     <p>서울특별시 은평구 서오릉로 134-18, A동 401호 (대조동) · 010-4434-2616 · ssook73@hanmail.net</p>
   </div>
 
+  <nav class="wrap footer-related" aria-label="관련 사이트 및 SNS">
+    <span class="footer-related-title">관련 사이트</span>
+    <a href="https://ongtnt02.github.io/">사업별 홈페이지 모음</a>
+    <a href="https://ongtnt02.github.io/sangjicaelum-black/">상지카일룸 블랙</a>
+    <a href="https://ongtnt02.github.io/everpine/">에버파인</a>
+    <a href="https://ongtnt02.github.io/hyunview/">의정부 현진에버빌 하이뷰</a>
+    <a href="https://ongtnt02.github.io/champions-city/">올 뉴 챔피언스시티 1차</a>
+    <span class="footer-related-title">SNS</span>
+    <a href="https://www.youtube.com/channel/UCkEwBY-3dtw3E7C38bHLBBg" target="_blank" rel="noopener">유튜브 · 소희엔 (@소희엔)</a>
+    <a href="https://www.youtube.com/playlist?list=PLOvaw3LV_meM" target="_blank" rel="noopener">재생목록 · 소희엔 | 광고 운영 대행</a>
+  </nav>
+
   <div class="wrap footer-bottom">
     <p>© <span class="year">2026</span> 소희엔. All rights reserved.</p>
   </div>
@@ -139,6 +154,7 @@ def nav_html(current):
             out.append('      <a href="%s" aria-current="page">%s</a>' % (href, label))
         else:
             out.append('      <a href="%s">%s</a>' % (href, label))
+    out.append("      " + SNS_LINK)
     return "\n".join(out)
 
 
